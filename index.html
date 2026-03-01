@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DrawCell</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg">
+    <div class="grain"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+  </div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="mark">
+        <img src="./assets/logo.svg" alt="DrawCell logo" />
+      </div>
+      <div class="brandText">
+        <div class="name">DrawCell</div>
+        <div class="tag">sketch • annotate • export</div>
+      </div>
+    </div>
+
+    <div class="headerActions">
+      <button id="save" class="chip">Save</button>
+      <button id="load" class="chip">Load</button>
+      <button id="download" class="chip chipPrimary">Download PNG</button>
+
+      <button id="exportJson" class="chip">Export JSON</button>
+      <label class="chip chipGhost" for="importJson">Import JSON</label>
+      <input id="importJson" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Tool Dock -->
+    <aside class="dock">
+      <div class="dockCard">
+        <div class="dockTitle">Tools</div>
+
+        <div class="dockRow">
+          <label class="k">Tool</label>
+          <select id="tool" class="select">
+            <option value="pencil" selected>Pencil</option>
+            <option value="eraser">Eraser</option>
+            <option value="line">Line</option>
+            <option value="rect">Rectangle</option>
+            <option value="circle">Circle</option>
+            <option value="text">Text</option>
+          </select>
+        </div>
+
+        <div class="dockRow">
+          <label class="k">Color</label>
+          <div class="swatch">
+            <input id="color" type="color" value="#111111" />
+            <span class="swatchLabel">ink</span>
+          </div>
+        </div>
+
+        <div class="dockRow">
+          <label class="k">Size</label>
+          <div class="sliderWrap">
+            <input id="size" type="range" min="1" max="40" value="4" />
+            <span id="sizeVal" class="pill">4</span>
+          </div>
+        </div>
+
+        <div class="dockRow">
+          <label class="k">Fill</label>
+          <label class="toggle">
+            <input id="fill" type="checkbox" />
+            <span class="toggleUI"></span>
+          </label>
+        </div>
+
+        <div class="dockSplit"></div>
+
+        <div class="dockTitle small">Grid</div>
+
+        <div class="dockRow">
+          <label class="k">Show</label>
+          <label class="toggle">
+            <input id="gridOn" type="checkbox" />
+            <span class="toggleUI"></span>
+          </label>
+        </div>
+
+        <div class="dockRow">
+          <label class="k">Size</label>
+          <select id="gridSize" class="select">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+            <option value="40">40</option>
+          </select>
+        </div>
+
+        <div class="dockRow">
+          <label class="k">Snap</label>
+          <label class="toggle">
+            <input id="snapOn" type="checkbox" />
+            <span class="toggleUI"></span>
+          </label>
+        </div>
+
+        <div class="dockSplit"></div>
+
+        <div class="dockRow buttons">
+          <button id="undo" class="btn">Undo</button>
+          <button id="redo" class="btn">Redo</button>
+          <button id="clear" class="btn danger">Clear</button>
+        </div>
+      </div>
+
+      <div class="dockCard note">
+        <div class="dockTitle">Text</div>
+        <div class="dockRow">
+          <label class="k">Font</label>
+          <select id="font" class="select">
+            <option value="16" selected>16px</option>
+            <option value="20">20px</option>
+            <option value="24">24px</option>
+            <option value="32">32px</option>
+            <option value="48">48px</option>
+          </select>
+        </div>
+
+        <p class="hint">
+          Text works only with <b>Text</b> tool → click canvas → type → <b>Enter</b>.<br/>
+          Pan: <b>Space + Drag</b> • Zoom: <b>Wheel</b><br/>
+          Undo/Redo: <b>⌘Z</b> / <b>⌘⇧Z</b>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Canvas Area -->
+    <section class="stage">
+      <div class="stageTop">
+        <div class="pages">
+          <button id="prevPage" class="pageBtn">◀</button>
+          <div class="pageMeta">
+            <div id="pageLabel" class="pageLabel">Page 1 / 1</div>
+            <input id="pageName" class="pageName" type="text" value="Page 1" />
+          </div>
+          <button id="nextPage" class="pageBtn">▶</button>
+
+          <button id="addPage" class="pageBtn add">＋ Add</button>
+          <button id="deletePage" class="pageBtn del">Delete</button>
+        </div>
+
+        <div class="view">
+          <button id="resetView" class="pageBtn">Reset view</button>
+          <div id="zoomRead" class="zoom">100%</div>
+        </div>
+      </div>
+
+      <div class="paper">
+        <div class="tape t1"></div>
+        <div class="tape t2"></div>
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div class="footerTip">
+        Hold <kbd>Shift</kbd> to lock aspect ratio for shapes.
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
